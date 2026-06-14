@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Short Link System</title>
+</head>
+<body>
+<script>
+  // 取得網址 path
+  const path = window.location.pathname.replace('/go/', '');
+
+  // 🔥 短網址設定表（你之後只改這裡）
+  const routes = {
+    google: "https://www.google.com",
+    youtube: "https://www.youtube.com",
+    line: "https://line.me",
+    pay: "https://example.com/pay",
+    admin: "https://example.com/admin"
+  };
+
+  // 判斷轉址
+  const target = routes[path];
+
+  if (target) {
+    window.location.replace(target);
+  } else {
+    document.body.innerHTML = `
+      <h1>❌ 找不到短網址</h1>
+      <p>路徑：${path}</p>
+    `;
+  }
+</script>
+</body>
+</html>
